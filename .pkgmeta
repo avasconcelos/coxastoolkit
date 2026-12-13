@@ -8,5 +8,12 @@ externals:
   Libs/LibDataBroker-1.1: https://github.com/tekkub/libdatabroker-1-1
   Libs/LibDBIcon-1.0: https://repos.wowace.com/wow/libdbicon-1-0/trunk/LibDBIcon-1.0
 
+# The collection, as in Zul's Toolkit: optional, so the CurseForge app lists
+# them with the toolkit and the player installs the ones they want. Adding an
+# addon to the collection is one more entry in Collection.lua and its slug here.
+optional-dependencies:
+  - easy-recipe
+  - easybank
+
 ignore:
   - tests

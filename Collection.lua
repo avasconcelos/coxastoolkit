@@ -1,6 +1,7 @@
 --------------------------------------------------------------------------------
 -- The collection: one entry per addon, data only. Adding an addon to the
--- toolkit is one more entry here.
+-- toolkit is one more entry here, and its CurseForge slug in .pkgmeta's
+-- optional-dependencies.
 --
 --   addon   : its folder (its .toc's name)
 --   title   : its name, as in the game
