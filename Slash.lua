@@ -31,6 +31,7 @@ local function Help()
     print("  /coxa  " .. L["the collection's window"])
     print("  /coxa list  " .. L["the collection in the chat"])
     print("  /coxa minimap  " .. L["show or hide the minimap button"])
+    print("  /coxa group  " .. L["group the collection's minimap buttons into the toolkit's, or not"])
     local shorts = {}
     for _, entry in ipairs(Collection) do shorts[#shorts + 1] = entry.short end
     print(("  /coxa <%s> ...  %s"):format(table.concat(shorts, "|"), L["the same as the addon's own command"]))
@@ -40,6 +41,11 @@ local COMMANDS = {
     [""] = function() ns.Panel.Toggle() end,
     list = List,
     minimap = function() ns.Minimap.SetShown(not ns.Minimap.IsShown()) end,
+    group = function()
+        ns.Minimap.SetGrouped(not ns.db.groupButtons)
+        ns.Print(ns.db.groupButtons and L["The collection's minimap buttons are in the toolkit's bar."]
+            or L["The collection's minimap buttons are back on the minimap."])
+    end,
     help = Help,
     ["?"] = Help,
 }

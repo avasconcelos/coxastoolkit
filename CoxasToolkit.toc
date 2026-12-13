@@ -7,6 +7,9 @@
 ## IconTexture: Interface\AddOns\CoxasToolkit\Media\Icon
 ## SavedVariables: CoxasToolkitDB
 ## OptionalDeps: EasyRecipe, EasyBank
+## AddonCompartmentFunc: CoxasToolkit_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: CoxasToolkit_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: CoxasToolkit_OnAddonCompartmentLeave
 
 Libs\LibStub\LibStub.lua
 Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua

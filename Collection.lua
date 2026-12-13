@@ -9,6 +9,7 @@
 --   slash   : its SlashCmdList key
 --   open    : what to pass its slash command to open its window (nil: none)
 --   options : what to pass it to open its options (nil: none)
+--   minimap : global names of its minimap buttons (grouped into the toolkit's)
 --   what    : one line about it
 --------------------------------------------------------------------------------
 
@@ -24,6 +25,7 @@ local Collection = {
         slash = "EASYRECIPE",
         open = "book",
         options = "config",
+        minimap = { "LibDBIcon10_EasyRecipe" },
         what = L["The book of recipes, reagents and where they drop, in item tooltips."],
     },
     {
@@ -33,6 +35,7 @@ local Collection = {
         command = "/eb",
         slash = "EASYBANK",
         open = "",
+        minimap = { "LibDBIcon10_EasyBank" },
         what = L["What every character keeps in the bank and in the bags, from anywhere."],
     },
 }

@@ -34,6 +34,14 @@ L["Changes take effect on the next /reload."] = "As mudanças valem no próximo 
 
 -- the minimap button and commands
 L["Click: the collection"] = "Clique: a coleção"
+L["Left-click: the collection's addons"] = "Clique esquerdo: os add-ons da coleção"
+L["Right-click: the collection"] = "Clique direito: a coleção"
+L["Left-click: open"] = "Clique esquerdo: abrir"
+L["Right-click: options"] = "Clique direito: opções"
+L["None of the collection's addons is on: /coxa shows the collection."] = "Nenhum add-on da coleção está ligado: /coxa mostra a coleção."
+L["group the collection's minimap buttons into the toolkit's, or not"] = "junta os botões de minimapa da coleção no do toolkit, ou não"
+L["The collection's minimap buttons are in the toolkit's bar."] = "Os botões de minimapa da coleção estão na barra do toolkit."
+L["The collection's minimap buttons are back on the minimap."] = "Os botões de minimapa da coleção voltaram ao minimapa."
 L["the collection:"] = "a coleção:"
 L["commands:"] = "comandos:"
 L["the collection's window"] = "a janela da coleção"

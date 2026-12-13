@@ -37,6 +37,9 @@ local function NewWidget(name)
     function widget:SetChecked(checked) self.checked = checked end
     function widget:GetChecked() return self.checked end
     function widget:GetParent() return self.parent end
+    function widget:SetAlpha(alpha) self.alpha = alpha end
+    function widget:EnableMouse(on) self.mouse = on end
+    function widget:IsMouseEnabled() return self.mouse end
     function widget:CreateFontString() return NewWidget() end
     function widget:CreateTexture() return NewWidget() end
     return setmetatable(widget, { __index = function() return function() end end })
@@ -62,6 +65,14 @@ local function Install()
     InCombatLockdown = function() return game.combat end
     ReloadUI = function() game.reloads = game.reloads + 1 end
     LibStub = nil
+    game.timers = {}
+    C_Timer = {
+        After = function(_, fn) game.timers[#game.timers + 1] = fn end,
+        NewTicker = function() return { Cancel = function() end } end,
+    }
+    -- EasyRecipe's own minimap button, made by LibDBIcon.
+    LibDBIcon10_EasyRecipe = NewWidget("LibDBIcon10_EasyRecipe")
+    LibDBIcon10_EasyRecipe.mouse = true
     UISpecialFrames = {}
     UIParent = NewWidget("UIParent")
     GameTooltip = NewWidget("GameTooltip")
@@ -225,6 +236,58 @@ equal(game.ran[#game.ran], "ezr:book", "and opens the addon's")
 
 SlashCmdList.COXASTOOLKIT("minimap")
 equal(CoxasToolkitDB.minimap.hide, true, "/coxa minimap hides the minimap button")
+
+---------------------------------------------------------------------------
+-- The minimap bar and grouping
+---------------------------------------------------------------------------
+for _, fn in ipairs(game.timers) do fn() end
+local button = LibDBIcon10_EasyRecipe
+equal(button.alpha, 0, "EasyRecipe's minimap button is made invisible")
+equal(button.mouse, false, "and unclickable")
+check(button.shown, "but not hidden: showing it stays EasyRecipe's own setting")
+
+game.addons.EasyBank.loaded = false
+ns.Minimap.ToggleBar()
+check(ns.Minimap.BarShown(), "the bar opens")
+local icons = {}
+for _, frame in ipairs(game.frames) do
+    local entry = rawget(frame, "entry")
+    if entry and rawget(frame, "texture") and frame.shown then icons[#icons + 1] = frame end
+end
+equal(#icons, 1, "with an icon for each addon that is on")
+local icon = icons[1]
+equal(icon.entry.title, "EasyRecipe", "EasyRecipe's")
+equal(icon.texture.texture, [[Interface\AddOns\EasyRecipe\Media\Icon]], "with its own icon")
+
+local lines = {}
+GameTooltip.AddLine = function(_, text) lines[#lines + 1] = text end
+icon.scripts.OnEnter(icon)
+equal(lines[1], "EasyRecipe", "its tooltip has its name")
+equal(lines[2], ezr.what, "what it does")
+equal(lines[3], "Left-click: open", "how to open it")
+equal(lines[4], "Right-click: options", "and its options")
+
+icon.scripts.OnClick(icon, "RightButton")
+equal(game.ran[#game.ran], "ezr:config", "right-click opens its options")
+check(not ns.Minimap.BarShown(), "and closes the bar")
+ns.Minimap.ToggleBar()
+icon.scripts.OnClick(icon, "LeftButton")
+equal(game.ran[#game.ran], "ezr:book", "left-click opens it")
+
+game.addons.EasyRecipe.loaded = false
+game.printed = {}
+ns.Minimap.ToggleBar()
+check(not ns.Minimap.BarShown(), "with nothing on, no bar")
+check(Printed("None of the collection's addons is on"), "but a word in the chat")
+game.addons.EasyRecipe.loaded = true
+
+SlashCmdList.COXASTOOLKIT("group")
+equal(button.alpha, 1, "/coxa group gives the button back")
+equal(button.mouse, true, "clickable as it was")
+check(Printed("back on the minimap"), "and says so")
+SlashCmdList.COXASTOOLKIT("group")
+equal(button.alpha, 0, "and groups it again")
+check(not CoxasToolkitDB.minimap.hide, "grouping shows the toolkit's own button")
 
 io.write(("%d checks, %d failed\n"):format(checks, failures))
 if failures > 0 then os.exit(1) end
