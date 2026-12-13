@@ -3,6 +3,7 @@
 ## Notes: Coxa's addons in one window: see which you have, turn them on or off, open their windows. /coxa
 ## Notes-ptBR: Os add-ons do Coxa numa janela só: veja quais você tem, ligue ou desligue, abra a janela de cada um. /coxa
 ## Version: @project-version@
+## X-Curse-Project-ID: 1872563
 ## Category: Interface
 ## IconTexture: Interface\AddOns\CoxasToolkit\Media\Icon
 ## SavedVariables: CoxasToolkitDB
