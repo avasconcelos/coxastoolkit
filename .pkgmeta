@@ -13,7 +13,8 @@ externals:
 # addon to the collection is one more entry in Collection.lua and its slug here.
 optional-dependencies:
   - easy-recipe
-  - easybank
+  # - easybank  (back once CurseForge approves EasyBank: a relation to a
+  #   project in moderation is refused)
 
 ignore:
   - tests
