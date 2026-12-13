@@ -114,9 +114,11 @@ local function Row(i)
         GameTooltip:SetOwner(self.icon, "ANCHOR_LEFT")
         GameTooltip:AddLine(entry.title, 1, 1, 1)
         GameTooltip:AddLine(ns.AddOns.Metadata(entry.addon, "Notes") or entry.what, nil, nil, nil, true)
+        GameTooltip:AddLine(" ")
         if Collection.State(entry).exists then
-            GameTooltip:AddLine(" ")
             GameTooltip:AddLine(L["Command: %s"]:format(entry.command), 0.5, 0.8, 1)
+        else
+            GameTooltip:AddLine(L["Not installed: in the CurseForge app, search for its name, or find it among Coxa's Toolkit's optional addons."], 1, 0.82, 0, true)
         end
         GameTooltip:Show()
     end)

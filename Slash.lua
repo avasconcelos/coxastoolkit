@@ -22,7 +22,9 @@ local function List()
     for _, entry in ipairs(Collection) do
         local state = Collection.State(entry)
         local name = state.version and (entry.title .. " " .. state.version) or entry.title
-        print(("  %s  %s  %s"):format(YELLOW .. name .. "|r", StateWord(state), entry.command))
+        -- Not installed: where to get it, instead of a command that isn't there.
+        local tail = state.exists and entry.command or Collection.URL(entry)
+        print(("  %s  %s  %s"):format(YELLOW .. name .. "|r", StateWord(state), tail))
     end
 end
 

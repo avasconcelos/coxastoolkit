@@ -29,6 +29,7 @@ L["Takes effect on the next /reload."] = "Vale a partir do próximo /reload."
 L["The game didn't let %s be turned on or off."] = "O jogo não deixou ligar ou desligar %s."
 L["Command: %s"] = "Comando: %s"
 L["Install it with the CurseForge app"] = "Instale pelo app do CurseForge"
+L["Not installed: in the CurseForge app, search for its name, or find it among Coxa's Toolkit's optional addons."] = "Não instalado: no app do CurseForge, procure pelo nome, ou veja nos addons opcionais do Coxa's Toolkit."
 L["Reload"] = "Recarregar"
 L["Changes take effect on the next /reload."] = "As mudanças valem no próximo /reload."
 

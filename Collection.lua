@@ -6,12 +6,17 @@
 --   addon   : its folder (its .toc's name)
 --   title   : its name, as in the game
 --   short   : the shortcut after /coxa
+--   slug    : its CurseForge slug (curseforge.com/wow/addons/<slug>)
 --   command : its own slash command, shown in the lists
 --   slash   : its SlashCmdList key
 --   open    : what to pass its slash command to open its window (nil: none)
 --   options : what to pass it to open its options (nil: none)
 --   minimap : global names of its minimap buttons (grouped into the toolkit's)
 --   what    : one line about it
+--
+-- Its icon is the toolkit's own copy, Media\Collection\<addon>.tga (the same
+-- as the addon's Media\Icon.tga), so it shows whether the addon is installed
+-- or not. When an addon's icon changes, copy it here too.
 --------------------------------------------------------------------------------
 
 local _, ns = ...
@@ -21,6 +26,7 @@ local Collection = {
     {
         addon = "EasyRecipe",
         title = "EasyRecipe",
+        slug = "easy-recipe",
         short = "ezr",
         command = "/ezr",
         slash = "EASYRECIPE",
@@ -32,6 +38,7 @@ local Collection = {
     {
         addon = "EasyBank",
         title = "EasyBank",
+        slug = "easybank",
         short = "eb",
         command = "/eb",
         slash = "EASYBANK",
@@ -53,10 +60,21 @@ function Collection.State(entry)
     return ns.AddOns.State(entry.addon)
 end
 
--- The addon's own icon, from its .toc. The game's icons have a dark border
--- drawn in: cut off, so they line up with icons painted to the edge.
+function Collection.URL(entry)
+    return "https://www.curseforge.com/wow/addons/" .. entry.slug
+end
+
+-- The addon's icon: the toolkit's own copy, there whether it's installed or
+-- not. An addon without one in the toolkit shows its .toc's.
+function Collection.Icon(entry)
+    if entry.slug then return [[Interface\AddOns\CoxasToolkit\Media\Collection\]] .. entry.addon end
+    return ns.AddOns.Metadata(entry.addon, "IconTexture") or ns.FALLBACK_ICON
+end
+
+-- The game's icons have a dark border drawn in: cut off, so they line up
+-- with icons painted to the edge.
 function Collection.SetIcon(texture, entry)
-    local icon = ns.AddOns.Metadata(entry.addon, "IconTexture") or ns.FALLBACK_ICON
+    local icon = Collection.Icon(entry)
     texture:SetTexture(icon)
     if type(icon) == "string" and icon:lower():find("^interface[\\/]icons[\\/]") then
         texture:SetTexCoord(0.08, 0.92, 0.08, 0.92)

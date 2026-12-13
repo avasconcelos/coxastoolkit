@@ -209,7 +209,7 @@ local row = RowOf("EasyRecipe")
 check(row ~= nil, "a row for EasyRecipe")
 equal(row.state.text, "|cff33dd33On|r", "it's on")
 equal(row.version.text, "v0.9.5", "with its version")
-equal(row.icon.texture, [[Interface\AddOns\EasyRecipe\Media\Icon]], "and its own icon")
+equal(row.icon.texture, [[Interface\AddOns\CoxasToolkit\Media\Collection\EasyRecipe]], "and its icon, the toolkit's copy")
 check(row.open.shown and row.options.shown, "with Open and Options")
 check(row.check.checked, "ticked")
 
@@ -257,7 +257,7 @@ end
 equal(#icons, 1, "with an icon for each addon that is on")
 local icon = icons[1]
 equal(icon.entry.title, "EasyRecipe", "EasyRecipe's")
-equal(icon.texture.texture, [[Interface\AddOns\EasyRecipe\Media\Icon]], "with its own icon")
+equal(icon.texture.texture, [[Interface\AddOns\CoxasToolkit\Media\Collection\EasyRecipe]], "with its icon")
 
 local lines = {}
 GameTooltip.AddLine = function(_, text) lines[#lines + 1] = text end
@@ -288,6 +288,33 @@ check(Printed("back on the minimap"), "and says so")
 SlashCmdList.COXASTOOLKIT("group")
 equal(button.alpha, 0, "and groups it again")
 check(not CoxasToolkitDB.minimap.hide, "grouping shows the toolkit's own button")
+
+---------------------------------------------------------------------------
+-- An addon that isn't installed, as in Zul's Toolkit
+---------------------------------------------------------------------------
+game.addons.EasyBank = nil
+game.printed = {}
+SlashCmdList.COXASTOOLKIT("list")
+check(Printed("https://www.curseforge.com/wow/addons/easybank"), "/coxa list gives where to get it")
+
+if not window:IsShown() then SlashCmdList.COXASTOOLKIT("") end
+bank = RowOf("EasyBank")
+equal(bank.icon.texture, [[Interface\AddOns\CoxasToolkit\Media\Collection\EasyBank]], "its icon shows all the same")
+check(bank.missing.shown and not bank.check.shown, "with how to get it instead of the buttons")
+local said = {}
+GameTooltip.AddLine = function(_, text) said[#said + 1] = text end
+bank.scripts.OnEnter(bank)
+local found = false
+for _, text in ipairs(said) do
+    if tostring(text):find("CurseForge app", 1, true) then found = true end
+end
+check(found, "and its tooltip says how to install it")
+
+for _, file in ipairs({ "EasyRecipe", "EasyBank" }) do
+    local f = io.open("Media/Collection/" .. file .. ".tga", "rb")
+    check(f ~= nil, "the toolkit has its own copy of " .. file .. "'s icon")
+    if f then f:close() end
+end
 
 io.write(("%d checks, %d failed\n"):format(checks, failures))
 if failures > 0 then os.exit(1) end
