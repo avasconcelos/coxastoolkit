@@ -10,7 +10,6 @@ local _, ns = ...
 
 ns.NAME = "Coxa's Toolkit"
 ns.ACCENT = "ff9a3c"
--- Until the toolkit has an icon of its own, it wears a copy of EasyRecipe's.
 ns.ICON = [[Interface\AddOns\CoxasToolkit\Media\Icon]]
 ns.PORTRAIT = [[Interface\AddOns\CoxasToolkit\Media\Portrait]]
 ns.MINIMAP_ICON = [[Interface\AddOns\CoxasToolkit\Media\Minimap]]
