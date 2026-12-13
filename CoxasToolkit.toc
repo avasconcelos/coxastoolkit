@@ -1,0 +1,21 @@
+## Interface: 16001
+## Title: Coxa's Toolkit
+## Notes: Coxa's addons in one window: see which you have, turn them on or off, open their windows. /coxa
+## Notes-ptBR: Os add-ons do Coxa numa janela só: veja quais você tem, ligue ou desligue, abra a janela de cada um. /coxa
+## Version: @project-version@
+## Category: Interface
+## IconTexture: Interface\AddOns\CoxasToolkit\Media\Icon
+## SavedVariables: CoxasToolkitDB
+## OptionalDeps: EasyRecipe, EasyBank
+
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
+
+Locales.lua
+Core.lua
+Collection.lua
+Panel.lua
+Minimap.lua
+Slash.lua
